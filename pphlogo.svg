@@ -1,134 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
   <defs>
-    <!-- =====================================================================
-         COLOR PALETTE & STYLING
-         Edit the hex color codes below to update the main colors across the logo:
-         - Background color: currently #163322 (dark green)
-         - Main logo/letter/croc color: currently #d6b054 (gold)
-         - Shadow/depth color: currently #b08c3e (darker gold)
-         ===================================================================== -->
-    <style>
-      /* COLOR: Change .bg fill to update the background color */
-      .bg { fill: #163322; }
-
-      /* COLOR: Change .gold fill to update the main gold/foreground color */
-      .gold { fill: #d6b054; }
-
-      /* COLOR: Change .gold-shadow fill to update the shaded gold accent color */
-      .gold-shadow { fill: #b08c3e; }
-
-      /* COLOR: Change .cutout stroke to match the background color (#163322) so overlaps stay clean */
-      .cutout { stroke: #163322; stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
-
-      /* COLOR: Change .detail-stroke stroke to match the background color (#163322) for facial/snout lines */
-      .detail-stroke { fill: none; stroke: #163322; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
+    <!-- Clip path for clean bottom edge of the crocodile bust -->
+    <clipPath id="bustClip">
+      <path d="M 180,200 L 650,200 L 650,475 Q 350,515 195,435 Z" />
+    </clipPath>
   </defs>
 
-  <!-- Background: Controlled by .bg class above -->
-  <rect class="bg" width="1000" height="1000" />
+  <!-- Circular Badge Frame (White Inside, Transparent Outside) -->
+  <circle cx="400" cy="400" r="210" fill="#FFFFFF" stroke="#288062" stroke-width="16" />
 
-  <!-- Outer Circular Ring: COLOR - Change stroke="#d6b054" to update the ring color -->
-  <circle cx="500" cy="500" r="298" fill="none" stroke="#d6b054" stroke-width="18" />
+  <!-- Centered & Scaled Crocodile + Yellow Accent Group -->
+  <g transform="translate(400, 400) scale(0.75) translate(-401, -335)">
+    
+    <!-- Top Yellow Accent Slash -->
+    <path d="M 483,168 C 486,156 515,155 516,168 C 517,181 498,214 487,219 C 476,224 464,215 469,204 C 474,191 480,179 483,168 Z" fill="#FCD34D" />
 
-  <!-- Letter H: Controlled by .gold class above -->
-  <path class="gold" d="
-    M 560,409
-    H 601
-    V 479
-    H 699
-    V 409
-    H 740
-    V 591
-    H 699
-    V 514
-    H 601
-    V 591
-    H 560
-    Z
-  " />
+    <!-- Crocodile Mascot Group -->
+    <g clip-path="url(#bustClip)">
+      
+      <!-- Back Spikes -->
+      <g fill="#22A86B" stroke="#134E3A" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Top Spike -->
+        <path d="M 298,253 C 272,248 253,248 252,262 C 251,277 256,294 260,302 Z" />
+        <!-- Middle Spike -->
+        <path d="M 256,304 C 234,307 215,314 216,326 C 217,338 228,354 235,361 Z" />
+        <!-- Bottom Spike -->
+        <path d="M 233,363 C 214,369 201,379 204,389 C 207,399 218,412 224,418 Z" />
+      </g>
 
-  <!-- Middle Letter P: Controlled by .gold and .cutout classes above -->
-  <g>
-    <path class="gold cutout" d="
-      M 419,409
-      H 525
-      C 568,409 594,433 594,469
-      C 594,505 568,529 525,529
-      H 460
-      V 591
-      H 419
-      Z
-    " />
-    <!-- P Counter Hole: Controlled by .bg class (should match background color) -->
-    <path class="bg" d="
-      M 460,442
-      H 522
-      C 543,442 555,452 555,469
-      C 555,486 543,496 522,496
-      H 460
-      Z
-    " />
-  </g>
+      <!-- Neck Base & Throat -->
+      <path d="M 205,435 C 235,360 265,295 302,248 L 415,395 L 415,495 Q 315,505 205,435 Z" fill="#2ECC87" />
+      
+      <!-- Throat Underbelly (Light Lime Green) -->
+      <path d="M 318,388 L 402,422 L 415,492 Q 355,500 302,485 Z" fill="#A5E37C" />
+      <!-- Throat Horizontal Belly Lines -->
+      <path d="M 314,432 Q 358,442 405,436" fill="none" stroke="#85C95B" stroke-width="6" stroke-linecap="round" />
+      <path d="M 307,462 Q 358,472 410,464" fill="none" stroke="#85C95B" stroke-width="6" stroke-linecap="round" />
 
-  <!-- Crocodile Mascot Forming the First Letter P -->
-  <g id="croc-p">
-    <!-- 5 Back Spines: Controlled by .gold class above -->
-    <path class="gold" d="M 271,435 C 266,412 269,398 278,399 C 287,400 294,412 293,424 Z" />
-    <path class="gold" d="M 258,464 C 243,450 238,438 245,432 C 252,427 265,435 270,446 Z" />
-    <path class="gold" d="M 254,492 C 234,484 227,474 232,467 C 237,460 250,464 257,473 Z" />
-    <path class="gold" d="M 254,522 C 235,517 229,508 233,501 C 237,494 249,497 256,505 Z" />
-    <path class="gold" d="M 255,551 C 237,547 232,539 236,532 C 240,526 250,529 256,536 Z" />
+      <!-- Darker Green Neck Spots & Shading -->
+      <path d="M 208,432 C 228,402 245,355 268,312 L 285,322 C 265,365 250,405 252,422 C 262,432 275,422 282,438 C 287,450 278,468 265,468 Z" fill="#22A86B" />
+      <circle cx="288" cy="300" r="5" fill="#22A86B" />
+      <circle cx="277" cy="318" r="3.5" fill="#22A86B" />
+      <circle cx="271" cy="350" r="5" fill="#22A86B" />
+      <circle cx="272" cy="408" r="7.5" fill="#22A86B" />
 
-    <!-- Far Eye Brow Bump: Outer shape uses .gold, inner shading uses .gold-shadow -->
-    <path class="gold" d="M 339,426 C 342,407 353,404 362,412 C 368,418 369,429 367,438 Z" />
-    <path class="gold-shadow" d="M 345,427 C 347,414 355,412 361,418 C 365,422 365,430 364,436 Z" />
+      <!-- Back Neck Outline -->
+      <path d="M 208,432 C 235,365 268,295 302,250" fill="none" stroke="#134E3A" stroke-width="9" stroke-linecap="round" />
+      <!-- Front Neck Outline -->
+      <path d="M 402,425 L 414,485" fill="none" stroke="#134E3A" stroke-width="8.5" stroke-linecap="round" />
 
-    <!-- Main Crocodile Head & Vertical Stem: Uses .gold and .cutout -->
-    <path class="gold cutout" d="
-      M 260,575
-      L 260,492
-      C 260,446 278,425 296,418
-      C 299,402 311,396 325,399
-      C 338,402 345,414 346,427
-      C 356,427 367,433 374,443
-      C 382,439 392,441 398,448
-      C 406,445 414,447 418,452
-      C 424,441 436,439 443,448
-      C 449,456 447,472 435,483
-      C 417,500 383,514 345,519
-      C 327,521 316,518 309,513
-      L 309,575
-      C 292,579 275,579 260,575
-      Z
-    " />
+      <!-- Mouth Interior (Dark Teal) -->
+      <path d="M 332,315 L 555,315 L 550,415 Q 430,425 345,365 Z" fill="#134E3A" />
+      
+      <!-- Tongue (Medium Green) -->
+      <path d="M 365,362 C 392,354 420,358 438,376 C 455,368 475,375 495,395 L 425,402 Z" fill="#22A86B" />
+      <path d="M 402,362 C 414,368 422,374 426,381" fill="none" stroke="#134E3A" stroke-width="5.5" stroke-linecap="round" />
 
-    <!-- Subtle Jaw Under-Shadow: Controlled by .gold-shadow -->
-    <path class="gold-shadow" d="
-      M 309,496
-      C 338,505 385,498 426,478
-      C 433,474 437,470 439,466
-      C 438,474 432,482 421,488
-      C 394,504 358,515 332,516
-      C 319,517 312,513 309,508
-      Z
-    " />
+      <!-- Upper Teeth -->
+      <g fill="#FFFFFF" stroke="#134E3A" stroke-width="6.5" stroke-linejoin="round">
+        <!-- Left Upper Tooth -->
+        <path d="M 462,331 L 474,347 L 486,331 Z" />
+        <!-- Middle Upper Tooth -->
+        <path d="M 510,334 L 523,352 L 536,333 Z" />
+        <!-- Front Upper Tooth -->
+        <path d="M 560,320 L 573,339 L 584,316 Z" />
+      </g>
 
-    <!-- Near Eye:
-         - COLOR: Change fill="#163322" to match background color
-         - COLOR: Change inner highlight circle fill="#d6b054" to match main gold color -->
-    <ellipse cx="321" cy="428" rx="12.5" ry="16.5" transform="rotate(-10 321 428)" fill="#163322" />
-    <circle cx="316" cy="424" r="4.8" fill="#d6b054" />
+      <!-- Lower Teeth -->
+      <g fill="#FFFFFF" stroke="#134E3A" stroke-width="6.5" stroke-linejoin="round">
+        <!-- Back Lower Tooth -->
+        <path d="M 396,374 L 408,359 L 418,382 Z" />
+        <!-- Middle-Back Lower Tooth -->
+        <path d="M 452,394 L 465,378 L 476,401 Z" />
+        <!-- Middle-Front Lower Tooth -->
+        <path d="M 498,405 L 510,388 L 521,408 Z" />
+        <!-- Front Lower Tooth -->
+        <path d="M 532,407 L 545,385 L 557,405 Z" />
+      </g>
 
-    <!-- Snout Ridges & Nostril:
-         - Ridges use .detail-stroke (match background color)
-         - Nostril: COLOR - Change fill="#163322" to match background color -->
-    <path class="detail-stroke" d="M 374,448 C 378,443 385,442 390,446" />
-    <path class="detail-stroke" d="M 397,452 C 401,447 408,447 412,451" />
-    <circle cx="429" cy="451" r="4.2" fill="#163322" />
+      <!-- Lower Jaw (Light Lime Green) -->
+      <path d="M 332,306 C 358,348 415,385 515,404 C 542,409 555,401 564,394 C 567,412 552,434 522,436 C 430,442 335,406 303,355 C 296,343 305,314 332,306 Z" fill="#A5E37C" stroke="#134E3A" stroke-width="8.5" stroke-linejoin="round" />
+      
+      <!-- Lower Jaw Inner Shading -->
+      <path d="M 314,352 C 345,398 430,428 520,424 C 538,423 550,416 555,407 C 548,424 534,431 516,431 C 425,435 335,400 308,355 Z" fill="#85C95B" />
 
-    <!-- Crocodile Smile & Cheek Crease: Controlled by .detail-stroke -->
-    <path class="detail-stroke" d="M 311,464 C 314,459 319,458 323,460" />
-    <path class="detail-stroke" d="M 315,462 C 335,483 386,488 436,467" />
+      <!-- Cheek Fold Crease -->
+      <path d="M 314,307 C 325,301 336,301 344,305" fill="none" stroke="#134E3A" stroke-width="8.5" stroke-linecap="round" />
+
+      <!-- Upper Head & Snout (Vibrant Mint Green) -->
+      <path d="M 298,255 C 312,212 362,196 388,232 C 406,208 446,216 444,264 C 464,267 485,270 505,270 C 516,253 538,252 552,264 C 568,251 592,256 597,284 C 602,306 588,320 564,318 C 548,317 536,328 522,333 C 506,338 492,329 476,329 C 455,329 432,337 404,342 C 368,348 340,334 328,308" fill="#2ECC87" />
+
+      <!-- Top Highlight on Brow & Snout -->
+      <path d="M 307,250 C 318,220 356,210 380,236 C 362,226 328,232 315,258 Z" fill="#63E6AC" />
+      <path d="M 396,235 C 410,222 432,226 435,248 C 424,236 408,235 396,245 Z" fill="#63E6AC" />
+      <path d="M 512,272 C 522,262 538,262 546,271 C 536,268 522,269 512,277 Z" fill="#63E6AC" />
+      <path d="M 558,268 C 568,260 582,262 588,274 C 578,268 566,268 558,274 Z" fill="#63E6AC" />
+
+      <!-- Upper Head & Snout Main Outline -->
+      <path d="M 298,255 C 312,212 362,196 388,232 C 406,208 446,216 444,264 C 464,267 485,270 505,270 C 516,253 538,252 552,264 C 568,251 592,256 597,284 C 602,306 588,320 564,318 C 548,317 536,328 522,333 C 506,338 492,329 476,329 C 455,329 432,337 404,342 C 368,348 340,334 328,308" fill="none" stroke="#134E3A" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Brow & Snout Wrinkle Lines -->
+      <path d="M 386,232 C 392,235 399,239 404,244" fill="none" stroke="#134E3A" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 424,255 C 432,259 440,263 446,268" fill="none" stroke="#134E3A" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 426,281 C 438,269 456,265 472,268" fill="none" stroke="#134E3A" stroke-width="6" stroke-linecap="round" />
+      <path d="M 460,293 C 474,276 494,270 510,272" fill="none" stroke="#134E3A" stroke-width="6" stroke-linecap="round" />
+      <path d="M 502,286 C 505,277 509,271 514,266" fill="none" stroke="#134E3A" stroke-width="6" stroke-linecap="round" />
+
+      <!-- Nostrils -->
+      <path d="M 526,288 C 526,277 542,276 544,289 C 545,295 539,296 535,291 C 532,288 527,293 526,288 Z" fill="#134E3A" />
+      <ellipse cx="576" cy="281" rx="4.5" ry="7" fill="#134E3A" />
+
+      <!-- Eye -->
+      <g>
+        <!-- White Sclera -->
+        <path d="M 332,292 C 322,276 324,248 342,238 C 360,228 378,244 377,268 C 376,284 368,295 358,299 C 349,295 340,292 332,292 Z" fill="#FFFFFF" stroke="#134E3A" stroke-width="7.5" stroke-linejoin="round" />
+        <!-- Dark Pupil -->
+        <ellipse cx="348" cy="272" rx="15" ry="20" fill="#134E3A" />
+        <!-- Eye Catchlight -->
+        <circle cx="343" cy="263" r="5" fill="#FFFFFF" />
+        <!-- Lower Eyelid Crease -->
+        <path d="M 322,293 C 336,289 352,293 363,300" fill="none" stroke="#134E3A" stroke-width="6.5" stroke-linecap="round" />
+      </g>
+
+    </g>
   </g>
 </svg>
